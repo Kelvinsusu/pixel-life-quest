@@ -17,7 +17,6 @@ Turn your life story into an 8-bit platformer video — one YAML file, a folder 
 ## Showcase
 
 这个工具最早用来做 **《KELVIN 的创业大冒险》**（TBD LAB 出品）—— 一位创业者 16 年职业经历的像素游戏版，在视频号上获得了很好的反响。
-👉 观看原片：*（链接待补充）*
 
 仓库里的示例 `examples/demo` 是一个**完全虚构**的故事（ALEX 和她的咖啡机器人创业），示例照片也都是程序画出来的。
 
