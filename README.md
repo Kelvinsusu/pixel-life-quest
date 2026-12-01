@@ -17,6 +17,7 @@ Turn your life story into an 8-bit platformer video — one YAML file, a folder 
 ## Showcase
 
 这个工具最早用来做 **《KELVIN 的创业大冒险》**（TBD LAB 出品）—— 一位创业者 16 年职业经历的像素游戏版，在视频号上获得了很好的反响。
+👉 观看原片：[x.com/0xkellll/status/2127634087435514317](https://x.com/0xkellll/status/2127634087435514317)
 
 仓库里的示例 `examples/demo` 是一个**完全虚构**的故事（ALEX 和她的咖啡机器人创业），示例照片也都是程序画出来的。
 
@@ -139,7 +140,7 @@ python -m pixelquest examples/demo/story.yaml --out out
 - Chinese text needs a pixel CJK font: `apt install fonts-wqy-zenhei` on Linux, or drop [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font/releases) into `fonts/`.
 - Each `level` supports modes `run`, `fall` (GAME OVER → CONTINUE), `fly` (jetpack + boss fight), `flag` (stage clear) and `next` (loading the next level). Events (`coin`, `pit`, `stomp`, `block`, `power`) are auto-timed along the level.
 - All music is synthesised from scratch with numpy (pulse, triangle and noise channels). No copyrighted tunes are used.
-- The demo story and photos are entirely fictional.
+- The demo story and photos are entirely fictional. The original video it was built for: [KELVIN's Startup Adventure](https://x.com/0xkellll/status/2127634087435514317).
 
 ## License
 
