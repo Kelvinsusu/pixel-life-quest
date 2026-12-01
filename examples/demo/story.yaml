@@ -1,0 +1,151 @@
+# A fictional founder story. Every person, company and photo here is made up.
+# Copy this file, swap in your own story + photos/, run:  python -m pixelquest examples/demo/story.yaml
+
+meta:
+  hero_name: ALEX
+  studio: PIXEL LIFE QUEST
+  title_small: ALEX 的
+  title: 创业大冒险
+  subtitle: A FOUNDER'S 8-BIT ADVENTURE
+  name_prompt: 请输入主角名字：
+  stats:                       # shown on the character sheet (max 5 rows)
+    - [职业, 咖啡机器人创业者]
+    - [技能, 写代码 · 做拿铁 · 抗压]
+    - [弱点, DDL]
+    - [口头禅, 先上线再说]
+  lives: 3
+  title_shirt: yellow
+  credit: PIXEL LIFE QUEST 出品
+  cover:
+    small: ALEX 的
+    title: 创业大冒险
+    title_lines: [创业, 大冒险]
+    hook: GAME OVER 过一次，她按下了 CONTINUE
+    hook_lines: [GAME OVER 过一次，, 她按下了 CONTINUE]
+    tag: 8 年 · 2 次从零到一
+
+hero:                          # optional colours (RGB)
+  hair: [60, 34, 24]
+  glasses: false
+
+scenes:
+  - presents
+  - title
+  - name
+
+  - level:
+      world: WORLD 1-1
+      label: 大学
+      sub: 计算机系 · 咖啡社社长
+      photos: [campus.jpg, city_day.jpg]
+      ground: green
+      shirt: white
+      events: [coin, {block: 学分+4}, coin, {stomp: 期末考}, {power: {text: 毕业!, icon: star, toast: "成就解锁：顺利毕业"}}]
+      dialogs:
+        - 「每天写代码，每天做咖啡。」
+        - 「如果咖啡能自己做出来就好了……」
+
+  - level:
+      world: WORLD 2-1
+      label: 大厂打工
+      sub: 后端工程师 · 3 年
+      photos: [office.jpg, city_night.jpg]
+      ground: office
+      shirt: navy
+      counter: {label: 上线需求, from: 0, to: 120}
+      bar: {label: 热情, from: 1.0, to: 0.25}
+      events: [{stomp: 周报}, coin, {stomp: {label: 加班, spiky: true}}, pit, {stomp: 绩效}]
+      dialogs:
+        - 「工资不错，但我的咖啡机器人还在草稿本里。」
+
+  - choice:
+      question: 要不要辞职去做咖啡机器人？
+      options: [继续打工, 辞职创业！]
+      pick: 1
+      shirt: navy
+      toast: 成就解锁：勇气 +100
+
+  - level:
+      world: WORLD 3-1
+      label: 车库创业
+      sub: 两个人 · 一台 3D 打印机
+      photos: [garage.jpg, cafe.jpg]
+      ground: blue
+      shirt: green
+      stop: {at: 4.6, for: 2.0}
+      sprout: true
+      sign: 第一台原型机
+      bonus: true
+      duration: 10
+      events: [coin, {block: 天使轮}, {stomp: Bug}, coin]
+      dialogs:
+        - 「第一杯机器人拿铁……能喝！」
+        - 「我们拿到了第一笔钱！」
+
+  - level:
+      world: WORLD 3-2
+      label: 资金链断裂
+      mode: fall
+      photos: [city_night.jpg]
+      ground: grey
+      shirt: green
+      title: 低谷
+      fall_dialog: [「钱花完了，投资人也没回消息。」]
+      events: [coin]
+      dialogs:
+        - 「下个月的工资……还发得出来吗？」
+
+  - level:
+      world: WORLD 4-1
+      label: 重新出发
+      photos: [beach.jpg, mountain.jpg]
+      ground: sand
+      shirt: lime
+      mono: 1.0
+      revive: {at: 1.6, text: 1UP, toast: 成就解锁：没有放弃}
+      events: [coin, {power: {text: 新想法!, icon: gem, rainbow: true}}, coin, {stomp: 怀疑}]
+      dialogs:
+        - 「先去看看海，再想想。」
+        - 「不做机器人了，做咖啡店的 AI 助手！」
+
+  - level:
+      world: WORLD 5-1
+      label: 冲刺上线
+      mode: fly
+      photos: [stage.jpg, launch.jpg]
+      sky: [40, 30, 70]
+      shirt: purple
+      boss: {name: DDL, attack: 熬夜!, reward: 产品上线!, toast: 成就解锁：击败 DDL}
+      events: [{power: {text: 喷气背包, icon: star}}]
+      dialogs:
+        - 「Demo Day 还有 72 小时！」
+
+  - level:
+      world: WORLD 5-2
+      label: 第一批用户
+      mode: flag
+      photos: [cafe.jpg, launch.jpg]
+      ground: party
+      shirt: yellow
+      counter: {label: 合作咖啡店, from: 0, to: 300}
+      toast_exit: 成就解锁：PMF
+      exit_text: STAGE CLEAR!
+      events: [coin, {stomp: 竞品}, coin]
+      dialogs:
+        - 「300 家咖啡店在用我们的产品了。」
+
+  - level:
+      world: WORLD 6-1
+      label: 下一关
+      mode: next
+      photos: [mountain.jpg, city_day.jpg]
+      ground: road
+      shirt: yellow
+      next_title: NEXT LEVEL：???
+      next_text: TO BE CONTINUED……
+      dialogs:
+        - 「下一关是什么？不知道。但我已经准备好了。」
+
+  - end:
+      headline: GAME NOT OVER
+      lines: [ALEX 的创业大冒险, 每一次 GAME OVER 都是存档点, 用你自己的故事替换这个 YAML, 就能生成你的版本]
